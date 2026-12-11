@@ -1,16 +1,5 @@
 # Provenance
 
-## Source record
-
-The following paths refer to the research workspace from which this standalone package was prepared. SHA-256 digests are for the archived bytes.
-
-| Role | Workspace source | SHA-256 |
-| --- | --- | --- |
-| Main proof report | gemini/cloud/tm5_type1_universal_core_absorption_report.md | 2f1ee30493591b8f34b0115141f068ce948bc4bfab39975e7425480ca620b694 |
-| Main reference implementation | gemini/cloud/tm5_type1_graceful_constructor.py | c36863e8ffd196800055e9180875c6aeb4d16136db74938da087aa894419b239 |
-| Earlier alpha-core approach | gemini/cloud/tm1_graceful_leaf_extension_report.md | 4c9bd4db144de5f91e1fb8b5d2b86611e9b69f5fc4ae594ef4d521d290cdca8f |
-| Earlier relaxed interface approach | gemini/cloud/tm2_dirty_interface_leaf_absorption_report.md | 377790549396ec7903cc71957076cf55f8b1ffb2a63eacc7c476f249245fc6ff |
-
 ## Contributions
 
 - The human project owner posed the problem of obtaining graceful extensions by adding leaves and initially asked for a quadratic bound in the order of the core. They later requested the English preprint, the standalone reproducibility package, and the byline printed in the paper.
