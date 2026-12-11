@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.lake/
+build/
+*.aux
+*.log
+*.out
+*.synctex.gz

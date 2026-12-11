@@ -1,0 +1,6 @@
+name = "NeonLeafExtension"
+version = "0.1.0"
+defaultTargets = ["NeonLeafExtension"]
+
+[[lean_lib]]
+name = "NeonLeafExtension"

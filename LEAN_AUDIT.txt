@@ -1,0 +1,80 @@
+# Lean 4.36.0 clean-build audit
+Input: standalone package files copied into a new directory with no .lake.
+Commands: lean --version; lake build.
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ℹ [2/24] Built NeonLeafExtension.Graph (12s)
+info: NeonLeafExtension/Graph.lean:320:0: 'NeonLeafExtension.extendedAdj_core_iff' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Graph.lean:321:0: 'NeonLeafExtension.extendedAdj_leaf_iff' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Graph.lean:322:0: 'NeonLeafExtension.extendedAdj_no_two_leaves' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Graph.lean:323:0: 'NeonLeafExtension.extendedConnected_iff' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Graph.lean:324:0: 'NeonLeafExtension.extendedSimple' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Graph.lean:325:0: 'NeonLeafExtension.extendedVertex_finite' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Graph.lean:326:0: 'NeonLeafExtension.extendedEdge_finite' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Graph.lean:327:0: 'NeonLeafExtension.edgeDifference_eq_natAbs' depends on axioms: [propext, Quot.sound]
+ℹ [4/24] Built NeonLeafExtension.Staircase (12s)
+info: NeonLeafExtension/Staircase.lean:76:0: 'NeonLeafExtension.staircase_depth_cover' depends on axioms: [propext, Quot.sound]
+ℹ [6/24] Built NeonLeafExtension.Components (12s)
+info: NeonLeafExtension/Components.lean:238:0: 'NeonLeafExtension.edge_sum_parity' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:239:0: 'NeonLeafExtension.leaf_invariant' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:240:0: 'NeonLeafExtension.parity_switch' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:241:0: 'NeonLeafExtension.middle_edge_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:242:0: 'NeonLeafExtension.residue_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:243:0: 'NeonLeafExtension.nonexceptional_sums_disjoint' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:244:0: 'NeonLeafExtension.increasing_core_sums' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:245:0: 'NeonLeafExtension.exceptional_sum_exceeds_prefix' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:246:0: 'NeonLeafExtension.boundary_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:247:0: 'NeonLeafExtension.boundary_budget' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:248:0: 'NeonLeafExtension.root_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:249:0: 'NeonLeafExtension.cycle_slot_completion' does not depend on any axioms
+info: NeonLeafExtension/Components.lean:250:0: 'NeonLeafExtension.depth_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:251:0: 'NeonLeafExtension.CyclePair.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:252:0: 'NeonLeafExtension.CyclePair.decreasing_tops' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:253:0: 'NeonLeafExtension.telescoping_differences' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:254:0: 'NeonLeafExtension.cycle_bottom_separated' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:255:0: 'NeonLeafExtension.signed_weight_parity' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:256:0: 'NeonLeafExtension.two_block_splits_need_distinct_odd_entries' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:257:0: 'NeonLeafExtension.stair_partition' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:258:0: 'NeonLeafExtension.stair_adjacent' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:259:0: 'NeonLeafExtension.stair_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:260:0: 'NeonLeafExtension.root_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:261:0: 'NeonLeafExtension.unit_budget' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:262:0: 'NeonLeafExtension.symmetric_block_fits' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:263:0: 'NeonLeafExtension.empty_remainder_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:264:0: 'NeonLeafExtension.final_odd_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:265:0: 'NeonLeafExtension.final_odd_root' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Components.lean:266:0: 'NeonLeafExtension.final_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Components.lean:267:0: 'NeonLeafExtension.attachment_bound' depends on axioms: [propext, Quot.sound]
+ℹ [8/24] Built NeonLeafExtension.Tree (12s)
+info: NeonLeafExtension/Tree.lean:278:0: 'NeonLeafExtension.connectedSpanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Tree.lean:279:0: 'NeonLeafExtension.CoreGraph.isTree_iff_connected_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Tree.lean:280:0: 'NeonLeafExtension.acyclic_iff_no_simple_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Tree.lean:281:0: 'NeonLeafExtension.extendedAcyclic_iff' depends on axioms: [propext, Quot.sound]
+ℹ [10/24] Built NeonLeafExtension.Corollary (12s)
+info: NeonLeafExtension/Corollary.lean:276:0: 'NeonLeafExtension.CoreGraph.handshake' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Corollary.lean:277:0: 'NeonLeafExtension.CoreGraph.sum_degree_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Corollary.lean:278:0: 'NeonLeafExtension.CoreGraph.hasFourAnchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Corollary.lean:279:0: 'NeonLeafExtension.CoreGraph.minimumCounts_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Corollary.lean:280:0: 'NeonLeafExtension.CoreGraph.prescribed_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Corollary.lean:281:0: 'NeonLeafExtension.CoreGraph.odd_degree_leaf_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Corollary.lean:282:0: 'NeonLeafExtension.choice_of_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12/24] Built NeonLeafExtension.Assembly (13s)
+info: NeonLeafExtension/Assembly.lean:274:0: 'NeonLeafExtension.appendLeafSlots_bijections' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/Assembly.lean:275:0: 'NeonLeafExtension.LeafSlots.ofOwners' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Assembly.lean:276:0: 'NeonLeafExtension.PartialExtension.addBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Assembly.lean:277:0: 'NeonLeafExtension.PartialExtension.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [14/24] Built NeonLeafExtension.Coordinates (13s)
+info: NeonLeafExtension/Coordinates.lean:177:0: 'NeonLeafExtension.orderedCoordinateLayout' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [16/24] Built NeonLeafExtension.Traversal (10s)
+info: NeonLeafExtension/Traversal.lean:262:0: 'NeonLeafExtension.hasTwoRootOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Traversal.lean:263:0: 'NeonLeafExtension.TwoRootOrder.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NeonLeafExtension/Traversal.lean:264:0: 'NeonLeafExtension.TwoRootOrder.exhaustsEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18/24] Built NeonLeafExtension.CycleBlock (26s)
+info: NeonLeafExtension/CycleBlock.lean:131:0: 'NeonLeafExtension.fill_cycle_block' depends on axioms: [propext, Quot.sound]
+ℹ [20/24] Built NeonLeafExtension.FinalInterval (27s)
+info: NeonLeafExtension/FinalInterval.lean:368:0: 'NeonLeafExtension.final_even_root_pairs' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/FinalInterval.lean:369:0: 'NeonLeafExtension.final_root_pairs_and_center' depends on axioms: [propext, Quot.sound]
+info: NeonLeafExtension/FinalInterval.lean:370:0: 'NeonLeafExtension.final_reserved_vertex_pairs' depends on axioms: [propext, Quot.sound]
+✔ [22/24] Built NeonLeafExtension (7.0s)
+Build completed successfully (24 jobs).
+Scope: PrescribedAttachments and ChoiceOfAttachments are defined propositions. The audited choice_of_prescribed is the proved implication.

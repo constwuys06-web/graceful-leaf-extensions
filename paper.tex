@@ -1,0 +1,429 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\Z}{\mathbb Z}
+\title{Graceful Leaf Extensions of Arbitrary Trees\\with Four Connected Anchors}
+\author{Gemini 4 Neon}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(H\) be an arbitrary tree on \(m\ge4\) vertices and attach \(\ell_v\)
+new leaves at each vertex \(v\). We prove that the resulting tree is
+graceful whenever some connected set of four vertices each receives at
+least \(90m\) leaves, and every other vertex receives at least
+\(\deg_H(v)-1\) leaves. In particular every \(m\)-vertex tree is an
+induced subtree of a graceful tree obtainable by attaching at most
+\(361m-2\) leaves. We construct a labeling in deterministic \(O(N)\)
+time and space on a word RAM, where \(N\) is the order of the expanded
+tree. The argument uses a breadth-first embedding, then fills a
+symmetric interval by cycles, staircases, and pairs.
+\end{abstract}
+
+\section{Introduction}
+
+A graceful labeling of a tree on \(N\) vertices is a bijection from
+the vertices to \(\{0,\dots,N-1\}\) whose absolute edge differences
+are \(1,\dots,N-1\), each exactly once. Rosa introduced the underlying
+valuation problem~\cite{rosa}. Suparta and Ariawan give two expansion
+methods that take a graceful tree as a core~\cite{suparta}.
+Superdock proved that sufficiently many leaves at any one prescribed
+vertex of an arbitrary tree yield a graceful extension~\cite[Corollary
+5.10]{superdock}. Younso gives a bound of \(3{,}955{,}201m^7\) on the
+final edge count for an arbitrary attachment vector~\cite{younso}.
+His two-site completion criterion has a sufficient threshold of
+\(1236m-1364\) at each site when exactly two vertices receive leaves,
+and a threshold of order \(O_q(m)\) at each of two sites when the number
+\(q\ge2\) of positive counts is fixed~\cite[Lemma 2]{younso}.
+Theorem~\ref{thm:main} uses a linear bound at four connected vertices
+uniformly over \(q\), with local degree bounds elsewhere.
+
+Dumas shows that for a uniformly chosen unrooted isomorphism class on
+\(N\) vertices, the probability of being 0-rotatable is at least
+\(1-\exp(-cN)\) for a constant \(c>0\) and all sufficiently large
+\(N\)~\cite[Theorem 1.1]{dumas}. In a 0-rotatable tree, each prescribed
+vertex can receive zero in a graceful labeling that may depend on the
+vertex. The proof uses linearly many copies of a fixed branch containing
+a pendant path of length two, and reserves some of those paths for a
+matching and absorption argument. Our theorem gives a guarantee for
+each eligible prescribed attachment vector. For example, choose any
+core of maximum degree at most three, give four connected vertices
+\(90m\) leaves apiece, and give every other vertex two leaves. Then
+\(q=m\), the final order is \(363m-8\), and every original vertex
+has final degree at least three. The resulting trees have no pendant
+path of length two with a degree-two middle vertex. The second-largest
+count \(90m\) also falls below Younso's two-site threshold for this
+family. These comparisons concern the sufficient conditions and do
+not determine 0-rotatability of the family.
+
+For the unrestricted supertree problem, Sethuraman, Ragukumar and
+Slater give a host with fewer than \(4d\) edges for a tree with \(d\)
+edges~\cite{sethuraman}. Okechukwu's preprint gives a host with at most
+\(2d-\operatorname{diam}(H)\) edges and uses auxiliary
+chains~\cite[Theorem 1.1 and Section 3]{okechukwu}. The placement
+corollary below allows only new leaves incident with original
+vertices and follows directly from the prescribed vector theorem.
+
+\begin{theorem}[Prescribed attachments]\label{thm:main}
+Let \(H\) be any tree on \(m\ge4\) vertices and let \(K\subseteq V(H)\)
+be any set of four vertices inducing a connected subgraph. For every
+vector \((\ell_v:v\in V(H))\) of nonnegative integers with
+\[
+\ell_v\ge90m\quad(v\in K), \qquad
+\ell_v\ge\deg_H(v)-1\quad(v\notin K),
+\]
+the tree obtained by attaching exactly \(\ell_v\) leaves to every \(v\)
+has a graceful labeling.
+\end{theorem}
+
+\begin{corollary}[Choice of attachments]\label{cor:count}
+Every tree \(H\) on \(m\ge4\) vertices has a graceful induced
+extension formed by attaching at most \(361m-2\) leaves.
+\end{corollary}
+
+\begin{proof}
+Grow any connected set of four vertices, set the four counts to \(90m\),
+and set every other count to \(\deg_H(v)-1\).
+The handshake identity gives
+\(\sum_{v\in V(H)}(\deg_H(v)-1)=m-2\), so the number attached is at
+most \(360m+m-2\). The core edges are unchanged by attachment.
+\end{proof}
+
+\begin{theorem}[Construction cost]\label{thm:cost}
+For the instances in Theorem~\ref{thm:main}, an adjacency list and the
+vector of leaf counts suffice to construct an explicit graceful
+labeling deterministically in \(O(N)\) time and \(O(N)\) words of
+space. The model is a word RAM with constant-time arithmetic and
+random access on words of at least \(\lceil\log_2(N+1)\rceil+O(1)\)
+bits. Here \(N=m+\sum_v\ell_v\).
+\end{theorem}
+
+\section{Parity and root choice}\label{sec:parity}
+
+Put \(M=N-1\), take a bipartition \(A,B\) of \(H\), and write
+\(F(a)=c(a)\) on \(A\) and \(F(b)=M-c(b)\) on \(B\).
+We will choose adjacent roots \(u\in A\), \(v\in B\) in \(K\)
+and give both coordinate zero. For any partial labeling that already
+labels all core vertices, let \(X,D\) be the unused labels and
+differences and let \(q_p\) be the unused leaf count at \(p\).
+Provided all used labels and differences are distinct,
+\[
+\sum_{d\in D}d-\sum_{x\in X}x-\sum_p q_pF(p)
+\equiv \sum_p(\deg_H(p)+\ell_p-1)F(p)\pmod 2.                 \tag{1}\label{eq:parity}
+\]
+Indeed, the sums of the two full spectra coincide. Subtract what is
+used and apply \(\abs{x-y}\equiv x+y\pmod2\) to every used edge.
+Every labeled leaf contributes once to each used sum, and every
+core vertex contributes with multiplicity equal to its used degree
+minus one. The unused degree \(q_p\) supplies the rest. In
+particular, if the right side of (1) is zero and \(X=D\), then
+\(\sum_p q_pF(p)\) is even.
+
+Let \(S=\{p:\deg_H(p)+\ell_p-1\text{ is odd}\}\). The handshake
+identity gives \(\abs{S}\equiv N-2\pmod2\).
+When \(M\) is odd, forbid a root edge whose endpoints constitute
+\(S\) if \(\abs{S}=2\). For an allowed edge, if there is no vertex of
+\(S\) outside the roots, the root labels already make the right side
+of (1) zero. Indeed, either \(M\) is even or \(S\) is empty. In every
+other case, choose one vertex \(h\in S\setminus\{u,v\}\). Its coordinate
+parity is uniquely determined by the others when we require that
+the right side of (1) vanish.
+
+\begin{lemma}[Unit coordinate]\label{lem:unit}
+The roots and coordinate parities can be chosen so that at most two
+nonroots have odd coordinates, and some odd nonroot \(e\in K\) is
+adjacent to a root.
+\end{lemma}
+
+\begin{proof}
+When \(H[K]\) is a star, any allowed edge leaves two nonroots in \(K\)
+adjacent to a root. For a four-vertex path, its middle edge also
+has that property. In either case choose one of these two nonroots
+other than \(h\) as \(e\) and prescribe odd parity for \(e\) and even
+parity for all nonroots other than \(e,h\). Set the parity at \(h\) by
+(1) if \(h\) exists. In the only remaining case \(M\) is odd,
+\(S\) consists of the two middle vertices of the path, and we choose
+an end edge. The middle vertex outside the roots is the switch \(h\)
+and is adjacent to the roots. The two vertices of \(S\) lie on opposite
+sides of the bipartition, so their \(F\)-parities agree exactly when
+the coordinate at \(h\) is odd. Take \(e=h\) and give all other
+nonroots even parity.
+\end{proof}
+
+\section{Embedding in linear time}\label{sec:embed}
+
+Delete the root edge and do a breadth-first traversal with both roots
+initially in the queue. Put the root adjacent to \(e\) first and visit
+\(e\) first among its children. In the resulting vertex order, the
+parents of nonroots occur in nondecreasing queue order. Set \(c(e)=1\).
+Give each subsequent vertex the smallest integer greater than its
+predecessor's coordinate that is \(2\bmod4\) for even parity and
+\(1\bmod4\) for odd parity, with the following exception. If an edge
+has two odd nonroot endpoints, remember the sum of their coordinates
+when placing the child, and skip that sum in every subsequent choice.
+There is at most one such edge and its sum is greater than the child's
+coordinate. Thus at most one choice skips an extra four. For
+\(W=\max_p c(p)\) this gives \(W\le 1+4(m-3)+4\le4m\).
+
+Vertex coordinates are distinct away from the roots. The sums
+\(t_a=c(a)+c(p(a))\) over nonroots \(a\) strictly increase in traversal
+order, because child coordinates increase strictly and parent
+coordinates are nondecreasing. If \(p(a)\) is a nonroot, its sum
+is disjoint from the vertex coordinates. Even--even sums are \(0\bmod4\),
+mixed sums are \(3\bmod4\), and the possible odd--odd sum is the
+skipped coordinate. Root-child sums equal the child's coordinate.
+With \(L=1+\max_a t_a\), the estimates give \(L\le8m\)
+(in fact \(W\le4m-7\)). As \(M\ge361m-1\), the core labels are
+distinct and the core differences are \(M\) on the root edge and
+\(M-t_a\) on the other edges. All core data are now in the boundary.
+
+\section{Clearing the boundary}\label{sec:boundary}
+
+For \(1\le y<L\), denote the two labels by \(X_l(y)=y\) and
+\(X_r(y)=M-y\), and the two differences by \(D_l(y)=y\) and
+\(D_r(y)=M-y\). For each nonroot \(a\), assign a new leaf at its
+parent \(p(a)\) the label \(X_r(t_a)\) if \(a\in A\), or \(X_l(t_a)\)
+if \(a\in B\). Its difference is \(c(a)\) on the left in both cases.
+If the parent is a root, the leaf label has the opposite side
+from the child's core label at that coordinate. If the parent is
+a nonroot, the coordinate is disjoint from all core vertex
+coordinates. So these leaf labels and differences are free and
+distinct.
+
+The following table lists the remaining slots at each \(y\).
+The two values \(0,M\) are already used as root labels, and \(M\)
+is already used as a difference.
+\begin{center}
+\begin{tabular}{lll}
+Coordinate \(y\) & Remaining map & Root\\ \hline
+Root-child coordinate & none & \\
+\(c(a)\), \(a\in A\), nonroot parent & \(X_r\mapsto D_r\)& \(u\)\\
+\(c(a)\), \(a\in B\), nonroot parent & \(X_l\mapsto D_r\)& \(v\)\\
+\(t_a\), \(a\in A\), nonroot parent & \(X_l\mapsto D_l\)& \(u\)\\
+\(t_a\), \(a\in B\), nonroot parent & \(X_r\mapsto D_l\)& \(v\)\\
+All other coordinates & both labels to both differences & \(u\) or \(v\)
+\end{tabular}
+\end{center}
+At a root-child coordinate there are no slots left because the core
+occupies a vertex label and the right difference, and the new leaf
+occupies the other label and the left difference. In the last row,
+assign both leaves to the same root, alternating the root across
+such coordinates. If there are \(g\) such coordinates, the number of
+boundary leaves used at either root is at most
+\((L-1-g)+2\lceil g/2\rceil\le L\). Every other vertex \(p\)
+uses exactly \(\deg_H(p)-1\) leaves. The unused label and difference
+sets now coincide with the integer interval \([L,M-L]\).
+
+\section{Removing odd remainders}\label{sec:cycles}
+
+Throughout the next steps the unused interval has endpoints \(P,Q\)
+with \(P+Q=M\). The two positions at depth \(y\) are \(P+y,Q-y\).
+In a block of \(s\) depths with \(2s\le Q-P+1\) these positions are
+distinct. On \(A\), using a leaf at coordinate \(w\) with a left
+label gives a left difference at depth \(y-w\), and a right label
+gives a right difference at depth \(y+w\). On \(B\), a right
+label gives a left difference at depth \(y-w\), and a left label
+gives a right difference at depth \(y+w\). These formulas apply
+when the source and target depths belong to the block. The
+absolute values take the indicated signs because all its labels
+are between the two ranges of core labels.
+
+Consider vertex-disjoint directed cycles on the depths, with each
+step \(y\mapsto y\pm w\) supplied by a distinct available leaf
+at weight \(w\). Implement each step as above. Each touched
+depth uses one label and one difference. The complementary label
+and difference at that depth are matched by \(u\) for the same
+side and \(v\) for opposite sides, since these roots have labels
+\(0,M\). Both positions of each untouched depth can go to \(u\).
+This fills the block using at most \(2s\) leaves at either root
+and leaves the narrower interval \([P+s,Q-s]\).
+
+Make a list of the nonroots with odd remaining leaf count,
+ordered by decreasing weight. If the sum of its weights is odd,
+reserve one odd-weight entry \(z\) and delete it from the list.
+If the resulting list has odd length and contains \(e\), delete
+\(e\). If the list still has odd length, set aside its smallest
+entry of weight \(w\) for a separate cycle
+\(0\to w\to w-1\to\cdots\to0\). Its first step is supplied
+by that entry and its \(w\) unit steps by \(e\).
+
+Pair adjacent entries in the remaining list. In one block of
+pairs \((h_i,l_i)\), with \(h_i>l_i\), put \(a_1=0\),
+\(b_i=a_i+h_i\), \(d_i=a_i+h_i-l_i\), and \(a_{i+1}=d_i+1\).
+The cycle is
+\[
+a_i\xrightarrow{+h_i}b_i\xrightarrow{-l_i}d_i
+\xrightarrow{-1}d_i-1\xrightarrow{-1}\cdots\xrightarrow{-1}a_i .
+\]
+Its bottom interval is \([a_i,d_i]\). These intervals are
+disjoint, and \(b_i-b_{i+1}=l_i-h_{i+1}-1\). Split the list
+of pairs at any boundary \(l_i-h_{i+1}=1\). There is at
+most one split: adjacent weights of difference one include an
+odd weight, the comparisons concern disjoint pairs of entries,
+and weight 1 cannot occur in a comparison because it is the
+smallest entry and comparisons omit the final entry. Thus each
+block has strictly decreasing tops, and its last top exceeds
+its last bottom endpoint by \(l_i\). All these cycles are
+disjoint, and their coordinates are at most the first top,
+which is at most \(W\). Each block is placed on a fresh
+interval when the previous block has been removed. The total
+width is at most \(3(W+1)\), counting the separate cycle.
+
+The extra leaves at \(e\) used for unit steps number
+\(\sum_i(h_i-l_i)+w\le2W\), where \(w=0\) if there is no
+separate cycle. The first sum is at most \(W\) since the
+intervals between the paired weights are disjoint in
+\([1,W]\). Modulo 2 the number of unit steps equals the sum
+of the retained weights, because each cycle has signed sum
+zero. That sum is even if \(e\) was retained or was absent
+from the original even-sum list, and odd if \(e\) was deleted
+due to odd list length. Therefore all nonroot counts are
+even afterward except the reserved count at \(z\), when
+there is one. This also covers \(z=e\): unit steps then
+use an even number of its leaves and leave its count odd.
+
+\section{Removing the even parts}\label{sec:stairs}
+
+For side \(A\), write the remaining count at a nonroot of
+weight \(r\) as \(2t_r+\epsilon_r\), where only \(z\) can
+have \(\epsilon_r=1\). Use \(t_r=0\) at unrepresented
+weights and let \(J\) be the maximum active weight
+(\(t_r>0\)). With no active weight, skip this block.
+Put \(H_r=\sum_{j<r}t_j\) and \(T=\sum_r t_r\).
+For \(0\le i<t_r\) put one leaf at each of the left depth
+\(H_r+i+r\) and right depth \(H_r+i\). Their difference
+depths are \(H_r+i\) on the left and \(H_r+i+r\) on
+the right. Thus the left label gaps coincide with the
+right difference gaps, and the right label gaps coincide
+with the left difference gaps. Use \(v\), which exchanges
+sides, for all of them. The gaps on the left are the \(J\)
+depths \(H_r+r-1\) for \(1\le r\le J\). This follows
+from \(H_{r+1}=H_r+t_r\), which makes each such gap and its
+following \(t_r\) depths consecutive. The right gaps are
+the \(J\) depths \(T,\dots,T+J-1\). The width is \(T+J\)
+and the root cost is \(2J\). For side \(B\), exchange left
+and right labels in these formulas, keeping the difference
+positions as given by the depth rules of Section~\ref{sec:cycles}.
+Now the remaining gaps match on the same side and are filled
+by \(u\). The cost per root in this step is at most \(2W\).
+
+\section{Final pairs and budgets}\label{sec:finish}
+
+For either root, the total cost so far is bounded by
+\(L+6(W+1)+2W\le40m+6\). At \(e\), the boundary costs
+at most \(m-2\), and the cycle step costs at most \(2W+1\).
+The four anchors thus have sufficient leaves at all preceding
+steps. No vertex other than the roots and \(e\) is ever asked
+for more than its remaining count: its cycle uses at most one
+odd remainder and its staircase consumes the entire even part.
+Before a block starts, its stipulated leaves are available and
+their number is exactly twice its width. Thus the current
+interval contains at least that many positions, since its
+length equals the remaining total count. In particular the
+positive roots' counts ensure the two-sided blocks fit. After
+both staircases, each root retains at least \(50m-6\) leaves.
+
+Let \(k=Q-P+1=M-2P+1\) be the remaining length and write
+\(a,b\) for the remaining counts at \(u,v\). If \(z\) is
+absent, \(k=a+b\). If \(k\) is even, \(M\) is odd, so
+(1) with \(X=D\) makes \(b\), and hence \(a\), even.
+If \(k\) is odd, a unique odd-count root takes the center
+\((P+Q)/2\). The remaining pairs of reflected positions are
+assigned two leaves at a time to either root, and each root
+maps its pair bijectively to the corresponding difference pair.
+
+If \(z\) remains, let \(w=c(z)\), which is odd, and \(k=a+b+1\).
+Equation (1) forces \(M\) odd: for even \(M\) the root
+contributions would vanish and \(F(z)\) would be odd. Thus
+\(k\) is even. If \(z\in A\), the equation makes \(b\)
+odd and \(a\) even. With \(y=(k-1+w)/2\), give \(P+y\)
+to \(z\) and its reflection \(P+k-1-y\) to \(v\).
+The differences are the two labels exchanged, since
+\(y-w=k-1-y\). If \(z\in B\), the equation makes \(b\)
+even and \(a\) odd. Take \(y=(k-1-w)/2\), give \(P+y\)
+to \(z\) and its reflection to \(u\).
+Here each difference equals its own label, because
+\(k-1-y-w=y\). Both choices have integral depths and
+distinct reflected positions in range since \(k>w\), by
+the root budgets. After this assignment both root counts
+are even, so the other reflected pairs fill them exactly.
+This proves Theorem~\ref{thm:main}.
+
+\section{Complexity and reproducibility}\label{sec:complexity}
+
+The four anchors, if unspecified, are the first four vertices
+discovered in a connected component of vertices with
+\(\ell_v\ge90m\). Finding them, coloring the tree, scanning
+the degrees, selecting the root edge in \(K\), and the
+breadth-first traversal each cost \(O(m)\).
+The embedding does constant work per vertex, including
+the possible skip. The boundary uses tables of length \(O(m)\)
+indexed by coordinate. The odd list and the staircase groups
+are formed by scanning a table indexed by weight, of length
+\(W+1=O(m)\). Cycle generation and filling together take
+\(O(m)\) time and space: the emitted unit moves, paired moves
+and all visited block depths are \(O(m)\).
+The two staircase constructions take \(O(m+\sum_v\ell_v)\)
+time in total, charging the repeated steps to the leaves they
+emit. The final pairs take constant time per remaining leaf.
+All indices, lengths and counters occupy \(O(\log N)\) bits;
+work arrays use \(O(m)\) words and the explicit labeling uses
+\(O(N)\) words. If leaves have individual input names, use the
+label of the next leaf at the indicated parent as each label is
+emitted. Thus the stated bound counts the actual output and
+proves Theorem~\ref{thm:cost}. Decimal serialization is outside
+this word-RAM bound. For the choice of counts in
+Corollary~\ref{cor:count}, \(N=O(m)\).
+
+The accompanying code builds a certificate and a separate
+program checks both defining bijections and the prescribed leaf counts.
+The Lean project defines the extended graph and both target statements.
+It proves the tree characterization and attachment budget, together with
+construction and composition lemmas. The preceding text gives the
+complete existence and word-RAM proofs. See the project report for
+the exact Lean coverage and build commands.
+
+\begin{thebibliography}{9}
+\bibitem{rosa}
+A. Rosa, \emph{On certain valuations of the vertices of a graph},
+in Theory of Graphs, International Symposium, Rome, 1966,
+Gordon and Breach, 1967, pp. 349--355.
+\href{https://www.researchgate.net/publication/244474213_On_certain_valuations_of_the_vertices_of_a_graph}
+{Author-uploaded scan}.
+
+\bibitem{suparta}
+I. N. Suparta and I. D. M. A. Ariawan, \emph{Expanding graceful trees},
+Electron. J. Graph Theory Appl. 8(2), 2020.
+\href{https://doi.org/10.5614/ejgta.2020.8.2.2}{DOI}.
+
+\bibitem{superdock}
+M. C. Superdock, \emph{The Graceful Tree Conjecture: a class of graceful
+diameter-6 trees}, 2014. \href{https://arxiv.org/abs/1403.1564}{arXiv:1403.1564}.
+
+\bibitem{younso}
+A. Younso, \emph{Polynomial thresholds for graceful leaf extensions of
+arbitrary trees}, working preprint, 2026.
+\href{https://hexagonmath.org/pdf/2611.01141v1}{Hexagon:2611.01141v1}.
+
+\bibitem{dumas}
+J. Dumas, \emph{Almost all trees are graceful}, preprint, 9 December
+2026. \href{https://aixiv.online/pdf/2612.03218}{aiXiv:2612.03218v2}.
+
+\bibitem{sethuraman}
+G. Sethuraman, P. Ragukumar, and P. J. Slater,
+\emph{Any tree with \(m\) edges can be embedded in a graceful tree
+with less than \(4m\) edges and in a graceful planar graph},
+Discrete Math. 340(2), 96--106, 2017.
+\href{https://doi.org/10.1016/j.disc.2016.07.009}{DOI}.
+
+\bibitem{okechukwu}
+O. Okechukwu, \emph{Graceful supertrees with at most
+\(2m-\operatorname{diam}(T)\) edges}, preprint, 2026.
+\href{https://arxiv.org/abs/2611.01340}{arXiv:2611.01340}.
+\end{thebibliography}
+\end{document}
